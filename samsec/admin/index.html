@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07100d">
+  <title>Admin | SAMSEC LABS</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <header class="admin-header">
+    <a class="admin-brand" href="/" aria-label="SAMSEC LABS public website">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>SAMSEC <span class="brand-accent">LABS</span><small>ADMINISTRATION</small></span>
+    </a>
+    <div class="session-actions">
+      <span id="admin-identity"></span>
+      <button id="logout-button" class="button button-outline" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="login-card" id="login-view" aria-labelledby="login-title">
+      <p class="eyebrow">Private workspace</p>
+      <h1 id="login-title">Administrator sign in</h1>
+      <p class="muted">Use the founder administrator account provisioned in Supabase. Public registration is disabled.</p>
+      <form id="login-form">
+        <label for="login-email">Email address</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+        <button class="button button-primary" type="submit">Sign in</button>
+      </form>
+      <p class="view-message" id="login-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-app" id="dashboard-view" hidden>
+      <aside class="admin-sidebar" aria-label="Admin sections">
+        <p class="eyebrow">Workspace</p>
+        <nav class="admin-nav">
+          <button type="button" data-panel="overview" aria-current="page">Overview</button>
+          <button type="button" data-panel="projects">Projects</button>
+          <button type="button" data-panel="updates">Progress updates</button>
+          <button type="button" data-panel="enquiries">Enquiries</button>
+          <button type="button" data-panel="testimonials">Testimonials</button>
+          <button type="button" data-panel="media">Media</button>
+          <button type="button" data-panel="settings">Website settings</button>
+        </nav>
+      </aside>
+
+      <div class="admin-content">
+        <p class="view-message global-message" id="dashboard-message" role="status" aria-live="polite"></p>
+
+        <section class="admin-panel" id="panel-overview" aria-labelledby="overview-title">
+          <p class="eyebrow">Dashboard</p>
+          <h1 id="overview-title">Overview</h1>
+          <p class="muted">Live counts from your configured Supabase project. No sample statistics are shown.</p>
+          <div class="stat-grid">
+            <article class="stat-card"><span>Projects</span><strong id="stat-projects">--</strong></article>
+            <article class="stat-card"><span>Published updates</span><strong id="stat-updates">--</strong></article>
+            <article class="stat-card"><span>New enquiries</span><strong id="stat-enquiries">--</strong></article>
+            <article class="stat-card"><span>Published testimonials</span><strong id="stat-testimonials">--</strong></article>
+          </div>
+          <div class="status-card">
+            <h2>Notifications</h2>
+            <p id="email-configuration-status">Checking transactional email configuration...</p>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="panel-projects" aria-labelledby="projects-title" hidden>
+          <div class="panel-heading">
+            <div><p class="eyebrow">Portfolio CMS</p><h1 id="projects-title">Projects</h1></div>
+            <button type="button" class="button button-outline" id="new-project-button">New project</button>
+          </div>
+          <div class="record-list" id="projects-list" aria-live="polite"></div>
+          <form class="editor-form" id="project-form" hidden>
+            <h2 id="project-form-title">Create project</h2>
+            <input type="hidden" name="id">
+            <div class="form-grid">
+              <div><label for="project-name">Project title</label><input id="project-name" name="title" required maxlength="140"></div>
+              <div><label for="project-category">Category</label><select id="project-category" name="category" required>
+                <option>Web Development</option><option>Cybersecurity</option><option>AI and Automation</option>
+                <option>Software Applications</option><option>API Integrations</option><option>Personal Research</option>
+              </select></div>
+              <div class="form-wide"><label for="project-description">Description</label><textarea id="project-description" name="description" rows="4" required minlength="10" maxlength="5000"></textarea></div>
+              <div class="form-wide"><label for="project-objectives">Objectives</label><textarea id="project-objectives" name="objectives" rows="2" maxlength="3000"></textarea></div>
+              <div><label for="project-technologies">Technologies (comma separated)</label><input id="project-technologies" name="technologies" maxlength="1800"></div>
+              <div><label for="project-features">Features (one per line)</label><textarea id="project-features" name="features" rows="3"></textarea></div>
+              <div><label for="project-status">Development status</label><select id="project-status" name="project_status">
+                <option value="PLANNING">Planning</option><option value="IN_PROGRESS" selected>In progress</option>
+                <option value="ON_HOLD">On hold</option><option value="COMPLETED">Completed</option>
+              </select></div>
+              <div><label for="project-date">Completion date (optional)</label><input id="project-date" name="completion_date" type="date"></div>
+              <div><label for="project-live-url">Live demo URL (HTTPS)</label><input id="project-live-url" name="live_url" type="url" placeholder="https://"></div>
+              <div><label for="project-repository-url">Repository URL (HTTPS)</label><input id="project-repository-url" name="repository_url" type="url" placeholder="https://"></div>
+              <div><label for="project-cover">Cover image (PNG, JPEG, WebP; max 3 MB)</label><input id="project-cover" name="cover" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"></div>
+              <div><label for="project-gallery">Gallery images (up to 12, max 3 MB each)</label><input id="project-gallery" name="gallery" type="file" multiple accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"></div>
+              <div class="form-wide existing-media" id="project-existing-media"></div>
+              <div class="form-options form-wide">
+                <label><input type="checkbox" name="featured"> Feature on portfolio</label>
+                <label><input type="checkbox" name="published"> Publish</label>
+              </div>
+            </div>
+            <div class="form-actions"><button class="button button-primary" type="submit">Save project</button><button class="button button-outline" type="button" data-cancel="project-form">Cancel</button></div>
+          </form>
+        </section>
+
+        <section class="admin-panel" id="panel-updates" aria-labelledby="updates-title" hidden>
+          <div class="panel-heading">
+            <div><p class="eyebrow">Development journal</p><h1 id="updates-title">Progress updates</h1></div>
+            <button type="button" class="button button-outline" id="new-update-button">New update</button>
+          </div>
+          <div class="record-list" id="updates-list" aria-live="polite"></div>
+          <form class="editor-form" id="update-form" hidden>
+            <h2 id="update-form-title">Create progress update</h2>
+            <input type="hidden" name="id">
+            <div class="form-grid">
+              <div class="form-wide"><label for="update-title">Title</label><input id="update-title" name="title" required maxlength="160"></div>
+              <div><label for="update-project">Related project</label><select id="update-project" name="project_id"><option value="">Independent update</option></select></div>
+              <div><label for="update-milestone">Milestone</label><input id="update-milestone" name="milestone" maxlength="200"></div>
+              <div class="form-wide"><label for="update-description">Description</label><textarea id="update-description" name="description" rows="4" required minlength="5" maxlength="5000"></textarea></div>
+              <div><label for="update-progress">Completion percentage (optional)</label><input id="update-progress" name="completion_percentage" type="number" min="0" max="100"></div>
+              <div><label for="update-published-at">Publication date and time (when published)</label><input id="update-published-at" name="published_at" type="datetime-local"></div>
+              <div><label for="update-images">Images (up to 8, max 3 MB each)</label><input id="update-images" name="images" type="file" multiple accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"></div>
+              <div class="form-wide existing-media" id="update-existing-media"></div>
+              <div class="form-options form-wide"><label><input type="checkbox" name="published"> Publish update</label></div>
+            </div>
+            <div class="form-actions"><button class="button button-primary" type="submit">Save update</button><button class="button button-outline" type="button" data-cancel="update-form">Cancel</button></div>
+          </form>
+        </section>
+
+        <section class="admin-panel" id="panel-enquiries" aria-labelledby="enquiries-title" hidden>
+          <p class="eyebrow">Private client records</p>
+          <h1 id="enquiries-title">Service enquiries</h1>
+          <p class="muted">Client submissions and internal notes are visible only to the founder administrator.</p>
+          <div class="record-list" id="enquiries-list" aria-live="polite"></div>
+          <form class="editor-form" id="enquiry-form" hidden>
+            <h2 id="selected-enquiry-title">Enquiry details</h2>
+            <p class="record-meta" id="enquiry-client-details"></p>
+            <p class="record-meta" id="enquiry-service-details"></p>
+            <a id="enquiry-attachment" class="text-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open private attachment</a>
+            <input type="hidden" name="id">
+            <div class="form-grid">
+              <div><label for="enquiry-status">Status</label><select id="enquiry-status" name="status">
+                <option>NEW</option><option>REVIEWING</option><option>QUOTED</option><option>APPROVED</option>
+                <option>IN PROGRESS</option><option>COMPLETED</option><option>REJECTED</option><option>CANCELLED</option>
+              </select></div>
+              <div><label for="quotation-amount">Quotation amount (internal)</label><input id="quotation-amount" name="quotation_amount" type="number" min="0" step="0.01"></div>
+              <div><label for="quotation-currency">Currency code (optional)</label><input id="quotation-currency" name="quotation_currency" maxlength="3" placeholder="NGN"></div>
+              <div class="form-wide"><label for="quotation-details">Quotation details (internal until sent)</label><textarea id="quotation-details" name="quotation_details" rows="4" maxlength="10000"></textarea></div>
+              <div class="form-wide"><label for="internal-notes">Internal notes (never public)</label><textarea id="internal-notes" name="internal_notes" rows="4" maxlength="10000"></textarea></div>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Save enquiry</button>
+              <button class="button button-outline" type="button" id="send-acknowledgement">Send acknowledgement email</button>
+              <button class="button button-outline" type="button" id="send-quotation">Send quotation email</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="admin-panel" id="panel-testimonials" aria-labelledby="testimonials-title" hidden>
+          <div class="panel-heading">
+            <div><p class="eyebrow">Verified client feedback only</p><h1 id="testimonials-title">Testimonials</h1></div>
+            <button type="button" class="button button-outline" id="new-testimonial-button">Add testimonial</button>
+          </div>
+          <div class="record-list" id="testimonials-list" aria-live="polite"></div>
+          <form class="editor-form" id="testimonial-form" hidden>
+            <h2 id="testimonial-form-title">Add a testimonial</h2>
+            <input type="hidden" name="id">
+            <div class="form-grid">
+              <div><label for="testimonial-name">Customer name</label><input id="testimonial-name" name="customer_name" required maxlength="120"></div>
+              <div><label for="testimonial-company">Company (optional)</label><input id="testimonial-company" name="company" maxlength="120"></div>
+              <div class="form-wide"><label for="testimonial-feedback">Feedback</label><textarea id="testimonial-feedback" name="feedback" rows="4" required minlength="10" maxlength="2000"></textarea></div>
+              <div><label for="testimonial-date">Date received (optional)</label><input id="testimonial-date" name="received_at" type="date"></div>
+              <div class="form-options">
+                <label><input type="checkbox" name="verified"> Verified as genuine</label>
+                <label><input type="checkbox" name="published"> Publish publicly</label>
+                <label><input type="checkbox" name="permission_confirmed"> Permission to publish confirmed</label>
+              </div>
+            </div>
+            <div class="form-actions"><button class="button button-primary" type="submit">Save testimonial</button><button class="button button-outline" type="button" data-cancel="testimonial-form">Cancel</button></div>
+          </form>
+        </section>
+
+        <section class="admin-panel" id="panel-media" aria-labelledby="media-title" hidden>
+          <div class="panel-heading">
+            <div><p class="eyebrow">Supabase Storage</p><h1 id="media-title">Media library</h1></div>
+            <button type="button" class="button button-outline" id="refresh-media-button">Refresh</button>
+          </div>
+          <form class="editor-form media-upload-form" id="media-upload-form">
+            <label for="media-upload">Upload public portfolio image (PNG, JPEG, WebP; max 3 MB)</label>
+            <input id="media-upload" name="file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required>
+            <button class="button button-primary" type="submit">Upload image</button>
+          </form>
+          <h2>Public portfolio media</h2>
+          <div class="media-grid" id="portfolio-media-list"></div>
+          <h2>Private enquiry attachments</h2>
+          <p class="muted">Private files are only linked through short-lived signed URLs after administrator authentication.</p>
+          <div class="record-list" id="private-media-list"></div>
+        </section>
+
+        <section class="admin-panel" id="panel-settings" aria-labelledby="settings-title" hidden>
+          <p class="eyebrow">Business information</p>
+          <h1 id="settings-title">Website settings</h1>
+          <form class="editor-form" id="settings-form">
+            <div class="form-grid">
+              <div><label for="setting-email">Contact email</label><input id="setting-email" name="contact_email" type="email" required maxlength="254"></div>
+              <div><label for="setting-whatsapp-primary">Primary WhatsApp (country code + digits)</label><input id="setting-whatsapp-primary" name="whatsapp_primary" required maxlength="15"></div>
+              <div><label for="setting-whatsapp-secondary">Secondary WhatsApp (country code + digits)</label><input id="setting-whatsapp-secondary" name="whatsapp_secondary" required maxlength="15"></div>
+              <div><label for="setting-instagram">Instagram URL (HTTPS)</label><input id="setting-instagram" name="instagram_url" type="url" required></div>
+              <div><label for="setting-x">X URL (HTTPS)</label><input id="setting-x" name="x_url" type="url" required></div>
+              <div><label for="setting-facebook">Facebook URL (HTTPS)</label><input id="setting-facebook" name="facebook_url" type="url" required></div>
+              <div><label for="setting-eyebrow">Hero eyebrow</label><input id="setting-eyebrow" name="hero_eyebrow" maxlength="100" required></div>
+              <div><label for="setting-headline-primary">Hero headline</label><input id="setting-headline-primary" name="hero_headline_primary" maxlength="160" required></div>
+              <div><label for="setting-headline-secondary">Secondary headline</label><input id="setting-headline-secondary" name="hero_headline_secondary" maxlength="160" required></div>
+              <div class="form-wide"><label for="setting-description">Hero description</label><textarea id="setting-description" name="hero_description" rows="3" maxlength="500" required></textarea></div>
+            </div>
+            <button class="button button-primary" type="submit">Save website settings</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="admin-footer"><a href="/">Return to SAMSEC LABS</a><span>Private administrator access only</span></footer>
+</body>
+</html>
